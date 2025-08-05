@@ -17,7 +17,19 @@ Eshell V13.2  (abort with ^G)
 {ok,niftest}
 2> niftest:hello().
 "Hello world!"
-3>q().
+3> niftest:factorial(5).
+120
+4> niftest:factorial(20).
+2432902008176640000
+5> niftest:factorial(21).
+** exception error: bad argument
+     in function  niftest:factorial/1
+        called as niftest:factorial(21)
+6> niftest:factorial(-5).
+** exception error: bad argument
+     in function  niftest:factorial/1
+        called as niftest:factorial(-5)
+7>q().
 
 
 
