@@ -18,18 +18,18 @@ Eshell V13.2  (abort with ^G)
 2> niftest:hello().
 "Hello world!"
 3> niftest:factorial(5).
-120
+"120"
 4> niftest:factorial(20).
-2432902008176640000
-5> niftest:factorial(21).
-** exception error: bad argument
-     in function  niftest:factorial/1
-        called as niftest:factorial(21)
-6> niftest:factorial(-5).
+"2432902008176640000"
+5> niftest:factorial(34).
+"295232799039604140847618609643520000000"
+6> niftest:factorial(35).
+{error,"input too large, max is 34"}
+7> niftest:factorial(-5).
 ** exception error: bad argument
      in function  niftest:factorial/1
         called as niftest:factorial(-5)
-7>q().
+8> q().
 
 
 
