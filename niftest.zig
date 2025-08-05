@@ -13,7 +13,7 @@ pub export fn hello(env: ?*erl.ErlNifEnv, argc: c_int, argv: [*c]const erl.ERL_N
 }
 
 
-pub export fn factorial(env: ?*erl.ErlNifEnv, argc: c_int, argv: [*c]const erl.ERL_NIF_TERM) erl.ERL_NIF_TERM{
+pub export fn factorial1(env: ?*erl.ErlNifEnv, argc: c_int, argv: [*c]const erl.ERL_NIF_TERM) erl.ERL_NIF_TERM{
   if(argc != 1){
     return erl.enif_make_badarg(env);
   }
@@ -67,9 +67,9 @@ const nif_funcs = [_]erl.ErlNifFunc{
     .flags = 0,
   },
   .{
-    .name = "factorial",
+    .name = "factorial1",
     .arity = 1,
-    .fptr = factorial,
+    .fptr = factorial1,
     .flags = 0,
   },
 };

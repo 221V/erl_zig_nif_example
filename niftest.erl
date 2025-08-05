@@ -9,7 +9,7 @@
 
 -nifs([
   hello/0,
-  factorial/1
+  factorial1/1
 ]).
 
 
@@ -22,5 +22,17 @@ hello() ->
 
 
 factorial(N) when is_integer(N), N >= 0 ->
+  case factorial1(N) of
+    Bin when is_binary(Bin) ->
+      binary:decode_unsigned(Bin);
+    Error ->
+      Error
+  end;
+
+factorial(_) ->
+  {error, badarg}.
+
+
+factorial1(_) ->
   "NIF not loaded".
 
